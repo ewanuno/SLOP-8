@@ -2,7 +2,7 @@
 
 **Unofficial firmware for the Alesis MMT-8 MIDI sequencer**, based on the original version 1.11.
 
-![Lid card with all new functions](lid_card.png)
+![The MMT-8 display showing SLOP-8 2.09](slop8_display.jpg)
 
 ## What it adds
 
@@ -15,6 +15,10 @@
 - **A question before the memory is erased.**
 
 Songs stay compatible with the original, over MIDI and by tape, in both directions.
+
+All new functions on one card:
+
+![Lid card with all new functions](lid_card.png)
 
 ## Files
 
