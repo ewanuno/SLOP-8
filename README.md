@@ -35,6 +35,15 @@ All new functions on one card:
 | `apply_patch.py` | Makes the firmware file from your ROM and the patch (needs Python 3, nothing else) |
 | `SLOP-8_2.09_lid_card.pdf`, `..._2_on_A4.pdf` | Quick reference to put under the lid, 20.5 x 8.5 cm. Print the A4 sheet at 100% and cut along the lines |
 
+## Bugs of the original that are fixed
+
+These bugs are in the original firmware 1.11. SLOP-8 fixes them:
+
+- **MIDI input could go dead** when too much data came in at once, until the MMT-8 sent something itself.
+- **Impossible MIDI channel:** MIDI CHAN with one digit, then + or – within a second, could set a channel like 227.
+- **Frozen display:** pressing RECORD with a part number half typed froze that display.
+- **Late MIDI clock and click** at the loop point while recording.
+
 ## Make the firmware file in your browser
 
 **[Open the SLOP-8 patcher](https://ewanuno.github.io/SLOP-8/)** and choose your original 1.11 ROM file. Your ROM is not uploaded: the patch is applied on your own computer.

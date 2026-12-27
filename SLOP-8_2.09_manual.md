@@ -214,7 +214,14 @@ For anything stranger: **press nothing else**, and write down the screen, the li
 | 2.01 | Mutes on the bar line |
 | 2.00 | Loop recording, dropping in and out, remote control over MIDI, two faults of the original fixed |
 
-The two faults: MIDI CHAN with one digit and then + or – could set an impossible channel, and pressing RECORD with a half-typed part number froze that display.
+## Bugs of the original that are fixed
+
+These bugs are in the original firmware 1.11. SLOP-8 fixes them:
+
+- **MIDI input could go dead** when too much data came in at once, until the MMT-8 sent something itself.
+- **Impossible MIDI channel:** MIDI CHAN with one digit, then + or – within a second, could set a channel like 227.
+- **Frozen display:** pressing RECORD with a part number half typed froze that display.
+- **Late MIDI clock and click** at the loop point while recording.
 
 ## What has been tested
 
