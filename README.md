@@ -2,7 +2,12 @@
 
 **Unofficial firmware for the Alesis MMT-8 MIDI sequencer**, based on the original version 1.11.
 
+### ➜ [Make your firmware file in the browser: SLOP-8 patcher](https://ewanuno.github.io/SLOP-8/)
+
 ![The MMT-8 display showing SLOP-8 2.09](slop8_display.jpg)
+
+> [!WARNING]
+> This is fresh slop, we only had time to do a few tests, make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware.
 
 ## What it adds
 
@@ -26,13 +31,20 @@ All new functions on one card:
 |---|---|
 | [Manual](SLOP-8_2.09_manual.md) ([PDF](SLOP-8_2.09_manual.pdf)) | How to use and install it |
 | `SLOP-8_2.09.bps` | The firmware, as a patch for the original ROM |
+| `index.html` | The patcher web page. Also works offline: download it and open it |
 | `apply_patch.py` | Makes the firmware file from your ROM and the patch (needs Python 3, nothing else) |
 | `SLOP-8_2.09_lid_card_A6.pdf`, `..._4_on_A4.pdf` | Quick reference to put under the lid. Print at 100% |
+
+## Make the firmware file in your browser
+
+**[Open the SLOP-8 patcher](https://ewanuno.github.io/SLOP-8/)** and choose your original 1.11 ROM file. Your ROM is not uploaded: the patch is applied on your own computer.
 
 ## You need
 
 - an Alesis MMT-8, and a copy of its original ROM, **version 1.11**. The ROM is Alesis's work and is not included here.
 - an EPROM programmer and a 27C256 EPROM, or an EPROM emulator
+
+Without the web page, with Python 3:
 
 ```
 python3 apply_patch.py ORIGINAL.bin SLOP-8_2.09.bps SLOP-8_2.09.bin

@@ -4,6 +4,8 @@
 
 It adds loop recording with overdub, dropping in and out as often as you like, changing the record track while recording, mutes that wait for the bar line, mutes stored in each part, choosing parts with one key, and remote control over MIDI. Songs stay compatible with the original firmware in both directions.
 
+**Warning:** this is fresh slop, we only had time to do a few tests, make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. See [Saving and loading songs](#saving-and-loading-songs).
+
 *Not made or supported by Alesis. Use it at your own risk, save your songs first and keep the original chip.*
 
 ## Quick reference
@@ -171,7 +173,7 @@ Any SysEx program can receive and send the dump. The MMT-8 has no checksum in it
 You need an EPROM programmer and a **27C256** EPROM (28 pins, 32K). An EPROM emulator that can act as a 27256 works too.
 
 1. **Save all songs** over MIDI or to tape, and check that the dump is complete. The memory may not survive the change.
-2. **Make the firmware file.** You need a copy of the original ROM, version 1.11 (32,768 bytes, checksum 91C7), for example read from your own chip. The patch only works on that version. In the folder with the downloaded files: `python3 apply_patch.py ORIGINAL.bin SLOP-8_2.09.bps SLOP-8_2.09.bin`. Any other program for BPS patches works too.
+2. **Make the firmware file.** You need a copy of the original ROM, version 1.11 (32,768 bytes, checksum 91C7), for example read from your own chip. The patch only works on that version. The easiest way is the web page https://ewanuno.github.io/SLOP-8/: choose your ROM file and save the result. Your ROM is not uploaded. Or, in the folder with the downloaded files: `python3 apply_patch.py ORIGINAL.bin SLOP-8_2.09.bps SLOP-8_2.09.bin`. Any other program for BPS patches works too.
 3. Write `SLOP-8_2.09.bin` to the EPROM and verify it. Your programmer should show checksum **6399**.
 4. Unplug the MMT-8 and open it. Protect the chips from static electricity.
 5. Note which way round the original EPROM sits, take it out carefully and **keep it**. If it is soldered in rather than in a socket, leave this to someone with experience.
