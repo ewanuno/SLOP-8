@@ -33,7 +33,7 @@ All new functions on one card:
 | `SLOP-8_2.09.bps` | The firmware, as a patch for the original ROM |
 | `index.html` | The patcher web page. Also works offline: download it and open it |
 | `apply_patch.py` | Makes the firmware file from your ROM and the patch (needs Python 3, nothing else) |
-| `SLOP-8_2.09_lid_card_A6.pdf`, `..._4_on_A4.pdf` | Quick reference to put under the lid. Print at 100% |
+| `SLOP-8_2.09_lid_card.pdf`, `..._2_on_A4.pdf` | Quick reference to put under the lid, 20.5 x 8.5 cm. Print the A4 sheet at 100% and cut along the lines |
 
 ## Make the firmware file in your browser
 
