@@ -6,7 +6,7 @@
 
 ![An MMT-8 running SLOP-8, here version 2.09](slop8_display.jpg)
 
-**Current version: 2.21** (28 December 2026). It fixes 12 more faults of the original, several of which can cost you your songs, and 2 of our own. **If you use 2.09, please update.** [What is new](SLOP-8_2.21_manual.md#what-each-version-added)
+**Current version: 2.21** (28 December 2026). It fixes 12 more faults of the original, several of which can cost you your songs. **If you use 2.09, please update.** [What is new](SLOP-8_2.21_manual.md#what-each-version-added)
 
 > [!WARNING]
 > This is fresh slop, we only had time to do a few tests, make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware.
@@ -47,7 +47,7 @@ These bugs are in the original firmware 1.11. SLOP-8 fixes them:
 - **Frozen display:** pressing RECORD with a part number half typed froze that display.
 - **Late MIDI clock and click** at the loop point while recording.
 
-Fixed in 2.21 (2.09 still has them):
+New in 2.21:
 
 - **All songs lost** after recording dense control changes in a loop, after erasing in empty parts with the memory almost full, or, rarely, right after loading a dump.
 - **Memory damaged** by dropping in after EDIT, or by RECORD + PLAY with FF or REW held.
@@ -56,7 +56,7 @@ Fixed in 2.21 (2.09 still has them):
 - **Damaged SysEx** on tracks with their own MIDI channel.
 - Copying a part to itself with a filter, the first note after MIDI CONTINUE, and more: see the [full list](SLOP-8_2.21_manual.md#bugs-of-the-original-that-are-fixed).
 
-Also fixed: two faults of 2.09 itself, [listed here](SLOP-8_2.21_manual.md#bugs-of-slop-8-209-that-are-fixed). One of them sometimes sent one MIDI clock too many at the loop point.
+14 of the 16 fixes in the full list have been checked on a real MMT-8, the other two in an emulator: [test results](SLOP-8_2.21_manual.md#what-has-been-tested).
 
 ## Make the firmware file in your browser
 
