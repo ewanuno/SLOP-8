@@ -9,7 +9,7 @@
 **Current version: 2.21** (28 December 2026). It fixes 12 more faults of the original, several of which can cost you your songs. **If you use 2.09, please update.** [What is new](SLOP-8_2.21_manual.md#what-each-version-added)
 
 > [!WARNING]
-> This is fresh slop, we only had time to do a few tests, make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware.
+> This is fresh slop. We have done extensive automated testing to ensure that timing and stability are as good as, if not better than, the original. The known bugs in the original firmware have been fixed, and so have some we discovered ourselves with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs.
 
 ## What it adds
 

@@ -4,7 +4,7 @@
 
 It adds loop recording with overdub, dropping in and out as often as you like, changing the record track while recording, mutes that wait for the bar line, mutes stored in each part, choosing parts with one key, and remote control over MIDI. Songs stay compatible with the original firmware in both directions.
 
-**Warning:** this is fresh slop, we only had time to do a few tests, make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. See [Saving and loading songs](#saving-and-loading-songs).
+**Warning:** this is fresh slop. We have done extensive automated testing to ensure that timing and stability are as good as, if not better than, the original. The known bugs in the original firmware have been fixed, and so have some we discovered ourselves with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs. See [Saving and loading songs](#saving-and-loading-songs).
 
 *Not made or supported by Alesis. Use it at your own risk, save your songs first and keep the original chip.*
 
