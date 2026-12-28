@@ -1,4 +1,4 @@
-# SLOP-8 2.09: firmware for the Alesis MMT-8
+# SLOP-8 2.21: firmware for the Alesis MMT-8
 
 **User manual.** An unofficial firmware for the Alesis MMT-8 MIDI sequencer, based on Alesis version 1.11. This manual covers only what is new or different. For everything else, use the original Alesis manual.
 
@@ -14,13 +14,14 @@ It adds loop recording with overdub, dropping in and out as often as you like, c
 |---|---|
 | Drop in or out of recording while playing | Tap RECORD |
 | Record on another track, while playing or recording | Hold RECORD, press the track key |
+| Erase notes while recording | Hold ERASE as they come past |
 | Make mutes wait for the bar line | Hold CLICK, PAGE DOWN once, then + / – |
 | Choose what mutes do when the part changes | Hold CLICK, PAGE DOWN twice, then + / – |
 | Choose a part with one key | Hold CLICK, PAGE DOWN three times, then + for ON |
 | Store the current mutes in the part | Hold MIDI CHAN, press RECORD |
 | Set the remote control channel | Hold MIDI FILTER, PAGE DOWN once, then + / – |
 | Erase the memory | Hold ERASE + PAGE UP + PAGE DOWN while switching on, then press RECORD |
-| See the firmware version | Switch on: "SLOP-8 2.09" |
+| See the firmware version | Switch on: "SLOP-8 2.21" |
 
 The bar length, mute, quick parts and remote control settings survive power-off. Out of the box, mutes and part selection behave as on the original.
 
@@ -43,6 +44,8 @@ Good to know:
 - While stopped, with RECORD held, pressing the key of the chosen record track again deselects it, as on the original. Then nothing is recorded.
 - A note held across the loop point ends there.
 - With a lot of notes on the track, a very short note played exactly on the loop point can be stored even shorter. Seen at 200 BPM with 25 ms notes.
+- **With less than about 1000 bytes of memory left, recording stops at the loop point**, without a message: the RECORD light goes out. What you recorded so far is kept.
+- After STOP the screen shows **STORING... / DON'T SWITCH OFF** while the take is stored: usually only a flash, up to a few seconds when the memory is almost full.
 - LOOP is off after power-on.
 - Works in part mode only, not in song mode.
 
@@ -75,6 +78,17 @@ Hold **RECORD**, press a **track key**, let go. Works while playing, while recor
 - A note you are holding ends at the change and stays on the old track.
 - While RECORD is held, only the light of the record track is on.
 - Notes you play in the last beat of the count-in, before choosing the track, are lost.
+
+## Erasing notes while recording
+
+While you are recording, hold **ERASE**. Everything on the record track that comes past is erased, until you let go.
+
+- Hold it for one whole loop to empty the track. Hold it briefly to take out a few notes. It works across the loop point too.
+- The old notes are silent while they are erased.
+- What you play while holding ERASE is recorded, so you can replace a passage. Play nothing and it stays empty.
+- In the first pass there is nothing old to erase yet: wait until the part has looped once.
+- Another track: hold **RECORD** + its **track key** first, then hold **ERASE**.
+- The other tracks are not touched. While only playing, ERASE does nothing. **There is no undo.**
 
 ## Mutes on the bar line
 
@@ -164,7 +178,7 @@ Dumps work both ways with the original firmware, over MIDI and by tape.
 - **Save over MIDI:** while stopped, hold **TAPE**, press **PAGE DOWN** once ("SEND ALL PARTS & SONGS OUT MIDI"), press **RECORD**.
 - **Load over MIDI:** just send the dump to the MMT-8. **It replaces everything at once, without asking.**
 - Afterwards it is in song mode on song 99, as on the original. Press PART to get back to the parts.
-- **After erasing the memory, send the dump twice.** The first one is ignored. The original does this too.
+- Nothing checks a dump while it is loading. A damaged one can damage the memory, as on the original: erase the memory, then send a good one.
 
 Any SysEx program can receive and send the dump. The MMT-8 has no checksum in its dumps, so save twice and compare the two files.
 
@@ -173,14 +187,22 @@ Any SysEx program can receive and send the dump. The MMT-8 has no checksum in it
 You need an EPROM programmer and a **27C256** EPROM (28 pins, 32K). An EPROM emulator that can act as a 27256 works too.
 
 1. **Save all songs** over MIDI or to tape, and check that the dump is complete. The memory may not survive the change.
-2. **Make the firmware file.** You need a copy of the original ROM, version 1.11 (32,768 bytes, checksum 91C7), for example read from your own chip. The patch only works on that version. The easiest way is the web page https://ewanuno.github.io/SLOP-8/: choose your ROM file and save the result. Your ROM is not uploaded. Or, in the folder with the downloaded files: `python3 apply_patch.py ORIGINAL.bin SLOP-8_2.09.bps SLOP-8_2.09.bin`. Any other program for BPS patches works too.
-3. Write `SLOP-8_2.09.bin` to the EPROM and verify it. Your programmer should show checksum **6399**.
+2. **Make the firmware file.** You need a copy of the original ROM, version 1.11 (32,768 bytes, checksum 91C7), for example read from your own chip. The patch only works on that version. The easiest way is the web page https://ewanuno.github.io/SLOP-8/: choose your ROM file and save the result. Your ROM is not uploaded. Or, in the folder with the downloaded files: `python3 apply_patch.py ORIGINAL.bin SLOP-8_2.21.bps SLOP-8_2.21.bin`. Any other program for BPS patches works too.
+3. Write `SLOP-8_2.21.bin` to the EPROM and verify it. Your programmer should show checksum **789F**.
 4. Unplug the MMT-8 and open it. Protect the chips from static electricity.
 5. Note which way round the original EPROM sits, take it out carefully and **keep it**. If it is soldered in rather than in a socket, leave this to someone with experience.
 6. Put the new one in the same way round and check that no pin is bent.
-7. Switch on. The screen must show **"SLOP-8 2.09"**.
+7. Switch on. The screen must show **"SLOP-8 2.21"**.
 
 To go back, put the original chip in again. Songs made with this firmware also play on the original: load them from a dump.
+
+## Switching off
+
+- Safe while nothing happens, while playing and while choosing parts. While recording, the take is lost.
+- **With an almost full memory, wait a few seconds after STOP, after choosing a part and after QUANTIZE.** Switched off in those seconds, the memory is often damaged.
+- Never switch off while STORING... is on the screen or while a dump is coming in.
+
+This was tested in an emulator. The original behaves the same.
 
 ## If something goes wrong
 
@@ -191,7 +213,7 @@ To go back, put the original chip in again. Songs made with this firmware also p
 | RECORD does nothing after a part change | Recording only works in the part that was selected at PLAY. Press STOP, then PLAY |
 | Notes on MIDI channel 16 are not recorded | It is the remote control channel |
 | Mutes come back at every part change | MUTES is set to PART |
-| A dump does not arrive | The memory was just erased. Send it again |
+| A dump does not arrive | Send it again. If the MMT-8 behaves strangely afterwards, erase the memory first |
 
 Known limits:
 - While recording, notes already on beat 1 sound slightly late right after the loop point, about 8 ms with a few dozen notes and more with many. Playback is on time.
@@ -204,6 +226,7 @@ For anything stranger: **press nothing else**, and write down the screen, the li
 
 | Version | New |
 |---|---|
+| **SLOP-8 2.21** | Hold ERASE while recording to erase notes. STORING... message. 12 more faults of the original and 2 of our own fixed, see below. The versions between 2.09 and 2.21 were never released |
 | SLOP-8 2.09 | New name on the startup screen |
 | 2.08 | Quick parts |
 | 2.07 | RECORD + track key during the count-in chooses the record track |
@@ -223,8 +246,41 @@ These bugs are in the original firmware 1.11. SLOP-8 fixes them:
 - **Frozen display:** pressing RECORD with a part number half typed froze that display.
 - **Late MIDI clock and click** at the loop point while recording.
 
+**Fixed since 2.09** (in the original and in SLOP-8 2.09):
+
+- **Memory erased again**: after erasing with ERASE + PAGE UP + PAGE DOWN, the MMT-8 could erase itself again after the first dump or the next power-on. Only if its "memory is valid" mark was damaged or missing, for example with a new battery.
+- **Wrong data on a track with its own MIDI channel**: in SysEx every third byte was replaced by the channel, and a controller with value 125 or program number 126 went out on the channel it was recorded on.
+- **Songs lost through dense control changes**: more than about 150 control changes a second while recording in a loop could overwrite the "memory is valid" mark. At the next power-on all songs were erased.
+- **Hanging after STOP**: pressing STOP while a lot of MIDI was still waiting to go out could hang the MMT-8 until it was switched off.
+- **Copying a part to itself with a filter**, for example COPY with ONLY NOTES: could add thousands of events behind the end of the part, or stop with MEMORY IS FULL. QUANTIZE could hang on such a part.
+- **EDIT, then dropping in**: after inserting or erasing an event in EDIT, PLAY and then RECORD could damage the memory.
+- **Erasing in empty parts**: each time this made an empty part of 98 bytes. With the memory almost full, that could cost all songs.
+- **Lost first note**: a note between MIDI CONTINUE and the first MIDI clock was stored where it never plays, and QUANTIZE could hang on it.
+- **Storing takes minutes**: a short take in a very long track, with the memory almost full, could take up to 7 minutes to store after STOP (1000 bytes free: 2 minutes). Now at most about 4 seconds. The original shows nothing meanwhile, so it looks as if it hangs: **do not switch off.**
+- **Dump lost right after loading**: one MIDI byte, for example a clock, arriving in the wrong 7 microseconds after a dump erased everything that had just been loaded. Rare: about once in 3000 dumps with a clock running at 120 BPM.
+- **FF or REW with RECORD**: change to an empty part while playing, then press RECORD + PLAY while FF or REW is still held: the memory was damaged.
+- **MIDI CHAN on an empty part while playing** could change one byte of the MIDI output.
+
+## Bugs of SLOP-8 2.09 that are fixed
+
+- **One MIDI clock too many:** while recording in a loop, 2.09 sometimes sends one extra clock at the loop point (9 of 600 test recordings in the emulator). A device synced to the MMT-8 is then 1/24 beat ahead until the next START.
+- **Record track ignored:** RECORD + track key a few milliseconds before the loop point had no effect.
+- Losing songs through dense control changes (see above) happened more often in 2.09 than in the original, because it keeps recording through the loop point.
+
+**If you use 2.09, please update.**
+
 ## What has been tested
 
-On one real MMT-8 with version 2.07, at 120 BPM: loop recording, dropping in and out, changing the record track, mutes on the bar line (4 beats), stored mutes, the question before erasing, saving and loading dumps, and remote control. With version 2.09: QUICK PARTS, mutes with 3 beats per bar, the KEEP setting, playing a song, and playing and recording to an external MIDI clock from 70 to 240 BPM.
+On one real MMT-8, at 120 BPM unless noted:
 
-Only in an emulator so far: tape, song editing, songs with the PART setting, other bar lengths and its own tempo at values other than 120 and 200. Dumps were exchanged with the original versions 1.08, 1.09 and 1.11 there, in both directions.
+| | Version |
+|---|---|
+| Loop recording, up to 235 notes in 3 passes: all notes kept, clock steady at the loop point | 2.21 |
+| Up to 312 control changes a second while loop recording: songs intact, also after switching off and on | 2.21 |
+| STOP with 8 tracks of dense control changes playing | 2.21 |
+| Hold ERASE while recording, also across the loop point. STORING message | 2.21 |
+| SysEx on tracks with a fixed MIDI channel. Loading dumps | 2.21 |
+| Dropping in and out, changing the record track, mutes on the bar line, stored mutes, the question before erasing, saving dumps, remote control | 2.07 |
+| Quick parts, mutes with 3 beats per bar, KEEP, playing a song, external MIDI clock from 70 to 240 BPM | 2.09 |
+
+**Only in an emulator so far:** the other fixes since 2.09, all editing functions (copy, erase, merge, quantize, transpose, length, EDIT, songs), tape, songs with the PART setting, other bar lengths, and its own tempo at values other than 120 and 200. Dumps were exchanged with the original versions 1.08, 1.09 and 1.11 there, in both directions.

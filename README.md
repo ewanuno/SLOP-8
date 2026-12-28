@@ -4,7 +4,9 @@
 
 ### ➜ [Make your firmware file in the browser: SLOP-8 patcher](https://ewanuno.github.io/SLOP-8/)
 
-![The MMT-8 display showing SLOP-8 2.09](slop8_display.jpg)
+![An MMT-8 running SLOP-8, here version 2.09](slop8_display.jpg)
+
+**Current version: 2.21** (28 December 2026). It fixes 12 more faults of the original, several of which can cost you your songs, and 2 of our own. **If you use 2.09, please update.** [What is new](SLOP-8_2.21_manual.md#what-each-version-added)
 
 > [!WARNING]
 > This is fresh slop, we only had time to do a few tests, make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware.
@@ -14,6 +16,7 @@
 - **Loop recording with overdub.** The original stops at the end of the part. SLOP-8 keeps going and adds to what you played.
 - **Drop in and out** of recording as often as you like, without stopping.
 - **Change the record track** while recording.
+- **Hold ERASE while recording** to take out notes as they come past.
 - **Mutes on the bar line**, and mutes stored in each part.
 - **Quick parts:** choose a part with one key.
 - **Remote control over MIDI:** change parts, tracks, PLAY, STOP, RECORD and more from another device.
@@ -29,11 +32,11 @@ All new functions on one card:
 
 | File | What it is |
 |---|---|
-| [Manual](SLOP-8_2.09_manual.md) ([PDF](SLOP-8_2.09_manual.pdf)) | How to use and install it |
-| `SLOP-8_2.09.bps` | The firmware, as a patch for the original ROM |
+| [Manual](SLOP-8_2.21_manual.md) ([PDF](SLOP-8_2.21_manual.pdf)) | How to use and install it |
+| `SLOP-8_2.21.bps` | The firmware, as a patch for the original ROM |
 | `index.html` | The patcher web page. Also works offline: download it and open it |
 | `apply_patch.py` | Makes the firmware file from your ROM and the patch (needs Python 3, nothing else) |
-| `SLOP-8_2.09_lid_card.pdf`, `..._2_on_A4.pdf` | Quick reference to put under the lid, 20.5 x 8.5 cm. Print the A4 sheet at 100% and cut along the lines |
+| `SLOP-8_2.21_lid_card.pdf`, `..._2_on_A4.pdf` | Quick reference to put under the lid, 20.5 x 8.5 cm. Print the A4 sheet at 100% and cut along the lines |
 
 ## Bugs of the original that are fixed
 
@@ -43,6 +46,17 @@ These bugs are in the original firmware 1.11. SLOP-8 fixes them:
 - **Impossible MIDI channel:** MIDI CHAN with one digit, then + or – within a second, could set a channel like 227.
 - **Frozen display:** pressing RECORD with a part number half typed froze that display.
 - **Late MIDI clock and click** at the loop point while recording.
+
+Fixed in 2.21 (2.09 still has them):
+
+- **All songs lost** after recording dense control changes in a loop, after erasing in empty parts with the memory almost full, or, rarely, right after loading a dump.
+- **Memory damaged** by dropping in after EDIT, or by RECORD + PLAY with FF or REW held.
+- **Hanging after STOP** while a lot of MIDI is still waiting to go out.
+- **Storing a take could take minutes** with the memory almost full. The screen now also says STORING... / DON'T SWITCH OFF.
+- **Damaged SysEx** on tracks with their own MIDI channel.
+- Copying a part to itself with a filter, the first note after MIDI CONTINUE, and more: see the [full list](SLOP-8_2.21_manual.md#bugs-of-the-original-that-are-fixed).
+
+Also fixed: two faults of 2.09 itself, [listed here](SLOP-8_2.21_manual.md#bugs-of-slop-8-209-that-are-fixed). One of them sometimes sent one MIDI clock too many at the loop point.
 
 ## Make the firmware file in your browser
 
@@ -56,15 +70,15 @@ These bugs are in the original firmware 1.11. SLOP-8 fixes them:
 Without the web page, with Python 3:
 
 ```
-python3 apply_patch.py ORIGINAL.bin SLOP-8_2.09.bps SLOP-8_2.09.bin
+python3 apply_patch.py ORIGINAL.bin SLOP-8_2.21.bps SLOP-8_2.21.bin
 ```
 
 | | Size | EPROM checksum | SHA-1 |
 |---|---|---|---|
 | Original 1.11 | 32,768 | 91C7 | `149bc5ea46466537de4074820c66a2296ea43bc1` |
-| SLOP-8 2.09 | 32,768 | 6399 | `e0986866bed4c9195a3a64312c400248593a2b98` |
+| SLOP-8 2.21 | 32,768 | 789F | `aa0bcf228e590613e5f49c1648dc94c303d7fd45` |
 
-The [manual](SLOP-8_2.09_manual.md#installing) has the full steps.
+The [manual](SLOP-8_2.21_manual.md#installing) has the full steps.
 
 ## Before you try it
 
