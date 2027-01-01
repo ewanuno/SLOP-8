@@ -47,21 +47,47 @@ All new functions on one card:
 
 ## Bugs of the original that are fixed
 
-These bugs are in the original firmware 1.11. SLOP-8 fixes them:
+SLOP-8 3.07 fixes 22 faults of the original firmware 1.11. Those marked **new** are still there in 2.21.
 
-- **MIDI input could go dead** when too much data came in at once, until the MMT-8 sent something itself.
-- **Impossible MIDI channel:** MIDI CHAN with one digit, then + or – within a second, could set a channel like 227.
-- **Frozen display:** pressing RECORD with a part number half typed froze that display.
-- **Late MIDI clock and click** at the loop point while recording.
+**Lost songs or damaged memory**
 
-- **All songs lost** after recording dense control changes in a loop, after using another menu while EDIT shows a message, after erasing in empty parts with the memory almost full, or, rarely, right after loading a dump.
-- **Memory damaged** by dropping in after EDIT, by notes inserted in a part without a length, or by RECORD + PLAY with FF or REW held.
-- **Crash** when PART or SONG is pressed at the same moment as a MIDI byte comes in (very rare).
-- **Hanging after STOP** while a lot of MIDI is still waiting to go out.
-- **Storing a take could take minutes** with the memory almost full.
-- **SysEx:** wrong data on tracks with their own MIDI channel, two messages in a row joined into one, the rest of a track lost after MERGE or LENGTH.
+1. Dense control changes while loop recording overwrote memory. All songs could be lost.
+2. Using another menu while EDIT still showed a message could wipe all songs. **New**
+3. Notes put into a part without a length damaged other parts. **New**
+4. Erasing in empty parts with the memory almost full could cost all songs.
+5. A MIDI byte at the wrong moment right after loading a dump could erase everything (rare).
+6. The first dump after erasing the memory could be lost, if the "memory is valid" mark was damaged.
+7. Inserting a note in EDIT, then PLAY and dropping in, damaged the memory.
+8. RECORD + PLAY with FF or REW held could record into a part that was not open.
+9. Copying a part to itself with a filter could produce thousands of junk events.
 
-More in the [manual](SLOP-8_3.07_complete_manual.md#if-you-use-the-original-faults-to-avoid).
+**Crashes and hanging**
+
+10. PART or SONG pressed just as a MIDI byte arrived could crash it (very rare). **New**
+11. STOP could hang with a lot of MIDI waiting to go out.
+12. Storing a take could take up to 7 minutes with the memory almost full. Now 3.5 seconds at most.
+13. MIDI input went dead after too much data at once, until the MMT-8 sent something itself.
+14. RECORD with a part number half typed froze that display.
+
+**Timing and MIDI**
+
+15. MIDI clock and click came late at the loop point after recording: up to 158 ms, measured on a real MMT-8 with 1.11.
+16. A note between MIDI CONTINUE and the first clock was stored where it never played.
+17. One MIDI byte could be lost as playing ended. **New**
+18. MIDI CHAN with one digit, then + or –, could set an impossible channel like 227.
+19. MIDI CHAN on an empty part wrote a stray byte into the MIDI output buffer.
+
+**SysEx**
+
+20. Wrong data on tracks with their own MIDI channel.
+21. Two messages directly after each other were recorded as one. **New**
+22. MERGE and LENGTH could drop the rest of a track after a SysEx message, and erasing or copying one MIDI channel could damage messages. **New**
+
+**How they were checked:** of the 16 older fixes, 15 were checked on a real MMT-8, and number 19 only in an emulator. Of the six new ones, number 2 was partly checked on a real MMT-8, the others only in an emulator.
+
+**Still there from the original:** a note right before STOP can be lost in a part without a length, damaged dumps are not checked, and tape sync pulses can come late at the loop point while recording.
+
+If you stay with the original, the manual says [how to avoid these faults](SLOP-8_3.07_complete_manual.md#if-you-use-the-original-faults-to-avoid).
 
 ## Make the firmware file in your browser
 
