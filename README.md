@@ -6,7 +6,7 @@
 
 ![An MMT-8 running SLOP-8, here version 2.09](slop8_display.jpg)
 
-**Current version: 3.07** (1 January 2027). New: undo, step entry, quantize while recording, swing, and fixes for faults of the original **and of SLOP-8 2.21**. If you use 2.21, please update. [Release notes](https://github.com/ewanuno/SLOP-8/releases)
+**Current version: 3.12** (1 January 2027). Fixes only: a steadier MIDI clock, a quicker start, and far fewer damaged MIDI messages than 3.07. **If you use 3.07 or 2.21, please update.** [Release notes](https://github.com/ewanuno/SLOP-8/releases)
 
 **Songs on tape are gone** to make room. If you need them, [2.21](https://github.com/ewanuno/SLOP-8/releases/tag/v2.21) still has them.
 
@@ -39,15 +39,15 @@ All new functions on one card:
 
 | File | What it is |
 |---|---|
-| [Manual](SLOP-8_3.07_complete_manual.md) ([PDF](SLOP-8_3.07_complete_manual.pdf)) | The whole MMT-8, with either firmware. You do not need the Alesis manual |
-| `SLOP-8_3.07.bps` | The firmware, as a patch for the original ROM |
+| [Manual](SLOP-8_3.12_complete_manual.md) ([PDF](SLOP-8_3.12_complete_manual.pdf)) | The whole MMT-8, with either firmware. You do not need the Alesis manual |
+| `SLOP-8_3.12.bps` | The firmware, as a patch for the original ROM |
 | `index.html` | The patcher web page. Also works offline: download it and open it |
 | `apply_patch.py` | Makes the firmware file from your ROM and the patch (needs Python 3, nothing else) |
-| `SLOP-8_3.07_lid_card.pdf`, `..._2_on_A4.pdf` | Quick reference to put under the lid, 20.5 x 8.5 cm. Print the A4 sheet at 100% and cut along the lines |
+| `SLOP-8_3.12_lid_card.pdf`, `..._2_on_A4.pdf` | Quick reference to put under the lid, 20.5 x 8.5 cm. Print the A4 sheet at 100% and cut along the lines |
 
 ## Bugs of the original that are fixed
 
-SLOP-8 3.07 fixes 22 faults of the original firmware 1.11. Those marked **new** are still there in 2.21.
+SLOP-8 3.12 fixes 22 faults of the original firmware 1.11. Those marked **new** are still there in 2.21.
 
 **Lost songs or damaged memory**
 
@@ -85,9 +85,9 @@ SLOP-8 3.07 fixes 22 faults of the original firmware 1.11. Those marked **new** 
 
 **How they were checked:** of the 16 older fixes, 15 were checked on a real MMT-8, and number 19 only in an emulator. Of the six new ones, number 2 was partly checked on a real MMT-8, the others only in an emulator.
 
-**Still there from the original:** a note right before STOP can be lost in a part without a length, damaged dumps are not checked, and tape sync pulses can come late at the loop point while recording.
+**Still there from the original:** a MIDI message can now and then go out damaged while MIDI comes in, a note right before STOP can be lost in a part without a length, damaged dumps are not checked, and tape sync pulses can come late at the loop point while recording.
 
-If you stay with the original, the manual says [how to avoid these faults](SLOP-8_3.07_complete_manual.md#if-you-use-the-original-faults-to-avoid).
+If you stay with the original, the manual says [how to avoid these faults](SLOP-8_3.12_complete_manual.md#if-you-use-the-original-faults-to-avoid).
 
 ## Make the firmware file in your browser
 
@@ -101,15 +101,15 @@ If you stay with the original, the manual says [how to avoid these faults](SLOP-
 Without the web page, with Python 3:
 
 ```
-python3 apply_patch.py ORIGINAL.bin SLOP-8_3.07.bps SLOP-8_3.07.bin
+python3 apply_patch.py ORIGINAL.bin SLOP-8_3.12.bps SLOP-8_3.12.bin
 ```
 
 | | Size | EPROM checksum | SHA-1 |
 |---|---|---|---|
 | Original 1.11 | 32,768 | 91C7 | `149bc5ea46466537de4074820c66a2296ea43bc1` |
-| SLOP-8 3.07 | 32,768 | 721E | `745ac5535da531736f071813b040269afd923fdf` |
+| SLOP-8 3.12 | 32,768 | 9594 | `b1498f1d86dca87cd8e1ce6b54d910206ee54b4b` |
 
-The [manual](SLOP-8_3.07_complete_manual.md#installing-slop-8) has the full steps.
+The [manual](SLOP-8_3.12_complete_manual.md#installing-slop-8) has the full steps.
 
 ## Before you try it
 

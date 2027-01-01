@@ -1,17 +1,17 @@
-# Alesis MMT-8 with SLOP-8 3.07: the complete manual
+# Alesis MMT-8 with SLOP-8 3.12: the complete manual
 
 This manual covers the whole MMT-8. It replaces the Alesis manual: it describes the **SLOP-8 firmware**, says where the original firmware works differently, and corrects the mistakes in the Alesis manual.
 
 **How to read it**
 
-- The text describes **SLOP-8 3.07**. A heading marked **(SLOP-8)** is a function the original does not have.
+- The text describes **SLOP-8 3.12**. A heading marked **(SLOP-8)** is a function the original does not have.
 - If nothing else is said, the original does the same.
 
 > **Original:** a box like this says how the original firmware 1.11 behaves. If you have the original, read these.
 
 > **Correction:** the Alesis manual is wrong here. This says what the MMT-8 really does, with either firmware.
 
-The startup screen shows which firmware you have: `VERSION 1.11` is the original, `SLOP-8 3.07` is the one described here. [Other SLOP-8 versions](#which-version-has-what) lack some functions.
+The startup screen shows which firmware you have: `VERSION 1.11` is the original, `SLOP-8 3.12` is the one described here. [Other SLOP-8 versions](#which-version-has-what) lack some functions.
 
 **Warning:** this is fresh slop. Initial automated tests indicate that timing and stability are as good as, if not better than, the original. Almost all the known bugs in the original firmware have been fixed, and so have some we discovered ourselves with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs. See [What has been tested](#what-has-been-tested).
 
@@ -647,7 +647,7 @@ Backups work both ways between SLOP-8 and the original.
 
 ### Songs on tape
 
-SLOP-8 3.07 cannot save to tape or load from it. **Old tapes:** load them with the original firmware or with SLOP-8 2.21, then make a backup over MIDI. That works with every version.
+SLOP-8 3.12 cannot save to tape or load from it. **Old tapes:** load them with the original firmware or with SLOP-8 2.21, then make a backup over MIDI. That works with every version.
 
 > **Original and SLOP-8 2.21:** hold TAPE and choose with PAGE UP: SAVE ALL PARTS & SONGS TO TAPE, CHECK TAPE DATA FOR ERRORS, LOAD ALL PARTS & SONGS, LOAD ONE PART or LOAD ONE SONG. Press RECORD. Always check a tape after saving. STOP breaks off; after a broken-off LOAD ALL the memory may be unusable.
 
@@ -697,7 +697,8 @@ For anything stranger, **press nothing else**, and write down the display, the l
 
 **Known limits**
 
-- While recording, old notes on beat 1 sound a little late right after the loop point: about 8 ms with a few dozen notes, more with many. Playback is on time.
+- While recording, old notes on beat 1 sound a little late right after the loop point: about 8 ms with a few dozen notes, more with many: up to 27 ms in the third round with 240 notes a round (emulator). Playback is on time.
+- When MIDI comes in while the MMT-8 plays, it can now and then send a damaged message, for example a wrong note. The original does this too. While playing, 3.12 and the original do it equally often. While loop recording, 3.12 may do it slightly more often: 13 of 40,690 messages against 2 of 20,598 in our test with heavy MIDI input.
 - After a change of the record track, notes on other tracks can be late once: about 14 ms with 72 notes in the part.
 - A very short note exactly on beat 1 of a very full track can be stored even shorter while recording in a loop.
 - A note played right before STOP can be lost in a part without a length. The original does this too.
@@ -717,19 +718,19 @@ For anything stranger, **press nothing else**, and write down the display, the l
 You need an EPROM programmer and a **27C256** EPROM (28 pins, 32K). An EPROM emulator that can act as a 27256 works too.
 
 1. **Save all songs** over MIDI (from tape only, see [Songs on tape](#songs-on-tape)), and check that the dump is complete. The memory may not survive the change.
-2. **Make the firmware file.** You need a copy of the original ROM, version 1.11 (32,768 bytes, checksum 91C7), for example read from your own chip. The patch only works on that version. The easiest way is the web page https://ewanuno.github.io/SLOP-8/: choose your ROM file and save the result. Your ROM is not uploaded. Or, in the folder with the downloaded files: `python3 apply_patch.py ORIGINAL.bin SLOP-8_3.07.bps SLOP-8_3.07.bin`. Any other program for BPS patches works too.
-3. Write `SLOP-8_3.07.bin` to the EPROM and verify it. Your programmer should show checksum **721E**.
+2. **Make the firmware file.** You need a copy of the original ROM, version 1.11 (32,768 bytes, checksum 91C7), for example read from your own chip. The patch only works on that version. The easiest way is the web page https://ewanuno.github.io/SLOP-8/: choose your ROM file and save the result. Your ROM is not uploaded. Or, in the folder with the downloaded files: `python3 apply_patch.py ORIGINAL.bin SLOP-8_3.12.bps SLOP-8_3.12.bin`. Any other program for BPS patches works too.
+3. Write `SLOP-8_3.12.bin` to the EPROM and verify it. Your programmer should show checksum **9594**.
 4. Unplug the MMT-8 and open it. Protect the chips from static electricity.
 5. Note which way round the original EPROM sits, take it out carefully and **keep it**. If it is soldered in rather than in a socket, leave this to someone with experience.
 6. Put the new one in the same way round and check that no pin is bent.
 7. Switch on. If you used an EPROM emulator, erase the memory once and load your songs again: the swap can leave damaged data.
-8. Check that the screen shows **SLOP-8 3.07**.
+8. Check that the screen shows **SLOP-8 3.12**.
 
 To go back, put the original chip in again. Songs made with this firmware also play on the original: load them from a dump.
 
 ### Which version has what
 
-| | Original 1.11 | SLOP-8 2.21 | SLOP-8 3.07 |
+| | Original 1.11 | SLOP-8 2.21 | SLOP-8 3.12 |
 |---|---|---|---|
 | Loop recording, drop in and out, change the record track | No | Yes | Yes |
 | Erase while recording | No | Yes | Yes |
@@ -750,7 +751,7 @@ To go back, put the original chip in again. Songs made with this firmware also p
 
 ### If you use the original: faults to avoid
 
-All of these are fixed in SLOP-8 3.07.
+All of these are fixed in SLOP-8 3.12.
 
 | Fault in 1.11 | How to avoid it |
 |---|---|
@@ -772,11 +773,13 @@ All of these are fixed in SLOP-8 3.07.
 | MIDI input goes dead after too much data at once | Press PLAY, then STOP |
 | Clock and click late at the loop point after recording, up to about 0.15 seconds | Do not record while other devices follow the clock |
 
+**In SLOP-8 3.07** the functions are the same as in 3.12, but it sends damaged MIDI messages (a wrong note, channel or velocity) several times as often as the original while MIDI comes in, and its clock is up to 8 ms uneven while you press keys (original 3 ms).
+
 **In SLOP-8 2.21** the faults with SONG / PART, with notes in a part without a length, with menu keys during an EDIT message, and those with two SysEx messages, MERGE and LENGTH are still there. It also has some of its own: copying a **track** while MIDI comes in can set the MIDI filter to one channel (set it back in MIDI FILTER, or switch off and on), and with a nearly full MIDI cable or a very fast external clock, some notes can be lost.
 
 ### What has been tested
 
-**On one real MMT-8**, with versions leading up to 3.07 or test versions of them. 3.07 itself: loop recording, dropping in and out, changing the record track, dense control changes, external clock, mutes, program changes, SysEx and 60 dumps over MIDI all passed, and step entry with undo by hand.
+**On one real MMT-8**, with versions leading up to 3.12 or test versions of them. 3.12 itself: loop recording, dropping in and out, changing the record track, dense control changes, external clock, mutes, program changes, SysEx and 60 dumps over MIDI all passed.
 
 | Test | Result |
 |---|---|
