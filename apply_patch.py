@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the SLOP-8 firmware from your own copy of the Alesis MMT-8 ROM, version 1.11.
 
-    python3 apply_patch.py ORIGINAL.bin SLOP-8_2.21.bps SLOP-8_2.21.bin
+    python3 apply_patch.py ORIGINAL.bin SLOP-8_3.07.bps SLOP-8_3.07.bin
 
 ORIGINAL.bin is not changed. The result is only written if every check is right."""
 import os, sys, zlib

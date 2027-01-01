@@ -6,7 +6,9 @@
 
 ![An MMT-8 running SLOP-8, here version 2.09](slop8_display.jpg)
 
-**Current version: 2.21** (28 December 2026). It fixes 12 more faults of the original, several of which can cost you your songs. **If you use 2.09, please update.** [What is new](SLOP-8_2.21_manual.md#what-each-version-added)
+**Current version: 3.07** (1 January 2027). New: undo, step entry, quantize while recording, swing, and fixes for faults of the original **and of SLOP-8 2.21**. If you use 2.21, please update. [Release notes](https://github.com/ewanuno/SLOP-8/releases)
+
+**Songs on tape are gone** to make room. If you need them, [2.21](https://github.com/ewanuno/SLOP-8/releases/tag/v2.21) still has them.
 
 > [!WARNING]
 > This is fresh slop. Initial automated tests indicate that timing and stability are as good as, if not better than, the original. Almost all the known bugs in the original firmware have been fixed, and so have some we discovered ourselves with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs.
@@ -17,12 +19,17 @@
 - **Drop in and out** of recording as often as you like, without stopping.
 - **Change the record track** while recording.
 - **Hold ERASE while recording** to take out notes as they come past.
+- **Undo and redo** for erase, copy, merge, quantize, transpose, length and step entry.
+- **Step entry:** put in notes and chords from a keyboard, step by step.
+- **Quantize while recording**, swing, and quantize that moves notes only part of the way.
+- **Backwards, rotate**, and transpose while playing.
+- **Sync pulses** for other gear from the tape output.
 - **Mutes on the bar line**, and mutes stored in each part.
 - **Quick parts:** choose a part with one key.
 - **Remote control over MIDI:** change parts, tracks, PLAY, STOP, RECORD and more from another device.
 - **A question before the memory is erased.**
 
-Songs stay compatible with the original, over MIDI and by tape, in both directions.
+Songs stay compatible with the original, over MIDI, in both directions.
 
 All new functions on one card:
 
@@ -32,11 +39,11 @@ All new functions on one card:
 
 | File | What it is |
 |---|---|
-| [Manual](SLOP-8_2.21_manual.md) ([PDF](SLOP-8_2.21_manual.pdf)) | How to use and install it |
-| `SLOP-8_2.21.bps` | The firmware, as a patch for the original ROM |
+| [Manual](SLOP-8_3.07_complete_manual.md) ([PDF](SLOP-8_3.07_complete_manual.pdf)) | The whole MMT-8, with either firmware. You do not need the Alesis manual |
+| `SLOP-8_3.07.bps` | The firmware, as a patch for the original ROM |
 | `index.html` | The patcher web page. Also works offline: download it and open it |
 | `apply_patch.py` | Makes the firmware file from your ROM and the patch (needs Python 3, nothing else) |
-| `SLOP-8_2.21_lid_card.pdf`, `..._2_on_A4.pdf` | Quick reference to put under the lid, 20.5 x 8.5 cm. Print the A4 sheet at 100% and cut along the lines |
+| `SLOP-8_3.07_lid_card.pdf`, `..._2_on_A4.pdf` | Quick reference to put under the lid, 20.5 x 8.5 cm. Print the A4 sheet at 100% and cut along the lines |
 
 ## Bugs of the original that are fixed
 
@@ -47,16 +54,14 @@ These bugs are in the original firmware 1.11. SLOP-8 fixes them:
 - **Frozen display:** pressing RECORD with a part number half typed froze that display.
 - **Late MIDI clock and click** at the loop point while recording.
 
-New in 2.21:
-
-- **All songs lost** after recording dense control changes in a loop, after erasing in empty parts with the memory almost full, or, rarely, right after loading a dump.
-- **Memory damaged** by dropping in after EDIT, or by RECORD + PLAY with FF or REW held.
+- **All songs lost** after recording dense control changes in a loop, after using another menu while EDIT shows a message, after erasing in empty parts with the memory almost full, or, rarely, right after loading a dump.
+- **Memory damaged** by dropping in after EDIT, by notes inserted in a part without a length, or by RECORD + PLAY with FF or REW held.
+- **Crash** when PART or SONG is pressed at the same moment as a MIDI byte comes in (very rare).
 - **Hanging after STOP** while a lot of MIDI is still waiting to go out.
-- **Storing a take could take minutes** with the memory almost full. The screen now also says STORING... / DON'T SWITCH OFF.
-- **Damaged SysEx** on tracks with their own MIDI channel.
-- Copying a part to itself with a filter, the first note after MIDI CONTINUE, and more: see the [full list](SLOP-8_2.21_manual.md#bugs-of-the-original-that-are-fixed).
+- **Storing a take could take minutes** with the memory almost full.
+- **SysEx:** wrong data on tracks with their own MIDI channel, two messages in a row joined into one, the rest of a track lost after MERGE or LENGTH.
 
-14 of the 16 fixes in the full list have been checked on a real MMT-8, the other two in an emulator: [test results](SLOP-8_2.21_manual.md#what-has-been-tested).
+More in the [manual](SLOP-8_3.07_complete_manual.md#if-you-use-the-original-faults-to-avoid).
 
 ## Make the firmware file in your browser
 
@@ -70,15 +75,15 @@ New in 2.21:
 Without the web page, with Python 3:
 
 ```
-python3 apply_patch.py ORIGINAL.bin SLOP-8_2.21.bps SLOP-8_2.21.bin
+python3 apply_patch.py ORIGINAL.bin SLOP-8_3.07.bps SLOP-8_3.07.bin
 ```
 
 | | Size | EPROM checksum | SHA-1 |
 |---|---|---|---|
 | Original 1.11 | 32,768 | 91C7 | `149bc5ea46466537de4074820c66a2296ea43bc1` |
-| SLOP-8 2.21 | 32,768 | 789F | `aa0bcf228e590613e5f49c1648dc94c303d7fd45` |
+| SLOP-8 3.07 | 32,768 | 721E | `745ac5535da531736f071813b040269afd923fdf` |
 
-The [manual](SLOP-8_2.21_manual.md#installing) has the full steps.
+The [manual](SLOP-8_3.07_complete_manual.md#installing-slop-8) has the full steps.
 
 ## Before you try it
 
