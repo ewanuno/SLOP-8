@@ -18,7 +18,7 @@
 **The name is meant literally: this firmware is AI-made.**
 
 - **Claude** (an AI made by Anthropic) analysed the original firmware and wrote all the new code, the tests, the patcher page, the manual, the lid card and these texts. Claude also made many of the detailed design choices.
-- **Ewan** had the idea, decided what to build and what to leave out, suggested many of the features, supplied and set up the MMT-8 and test gear, tried versions by hand and decides what gets released. Ewan did not write the code.
+- **Ewan** started the project and directed the work throughout: set the goals, came up with many of the features and worked out how they should behave, had things changed when they weren't right, and decided what to build, drop and release. Ewan also steered the testing (fuzzing, almost full memory, dense MIDI, stage conditions), supplied and set up the MMT-8 and test gear, and tried versions by hand. Ewan did not write the code.
 - **Nobody has checked the code line by line.** It has been tested automatically in an emulator, and partly on one real MMT-8.
 - **The original firmware** is Alesis's work.
 
