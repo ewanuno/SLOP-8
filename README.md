@@ -98,6 +98,10 @@ SLOP-8 3.12 fixes 22 faults of the original firmware 1.11. Those marked **new** 
 
 If you stay with the original, the manual says [how to avoid these faults](SLOP-8_3.12_complete_manual.md#if-you-use-the-original-faults-to-avoid).
 
+## Fast testing with One ROM
+
+We used a **[One ROM](https://onerom.org)** ([GitHub](https://github.com/piersfinlayson/one-rom)) in the EPROM socket of our MMT-8. It is an open source ROM replacement that is reprogrammed over USB, so we could load a new version without burning an EPROM or taking out the chip. It also let us switch between the original firmware and SLOP-8 automatically, to compare them on the same machine. Without it we could not have tried nearly as many versions on real hardware. Many thanks to Piers Finlayson and everyone who works on it.
+
 ## Make the firmware file in your browser
 
 **[Open the SLOP-8 patcher](https://ewanuno.github.io/SLOP-8/)** and choose your original 1.11 ROM file. Your ROM is not uploaded: the patch is applied on your own computer.
@@ -105,7 +109,7 @@ If you stay with the original, the manual says [how to avoid these faults](SLOP-
 ## You need
 
 - an Alesis MMT-8, and a copy of its original ROM, **version 1.11**. The ROM is Alesis's work and is not included here.
-- an EPROM programmer and a 27C256 EPROM, or an EPROM emulator
+- an EPROM programmer and a 27C256 EPROM, or an EPROM emulator. We use a [One ROM](https://onerom.org) (the 28-pin Fire board with USB)
 
 Without the web page, with Python 3:
 
