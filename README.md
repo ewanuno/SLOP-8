@@ -128,4 +128,4 @@ Not made, supported or approved by Alesis. Alesis and MMT-8 are names of their o
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). It covers the manual, the script and the changes made for SLOP-8, not the original Alesis firmware. The code, the script and the manual were written by an AI (Claude).
+MIT, see [LICENSE](LICENSE) and [NOTICE](NOTICE). It covers the manual, the script and the changes made for SLOP-8, not the original Alesis firmware. The code, the script and the manual were written by an AI (Claude).
