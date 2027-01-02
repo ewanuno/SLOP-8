@@ -4,7 +4,7 @@
 
 ### ➜ [Make your firmware file in the browser: SLOP-8 patcher](https://ewanuno.github.io/SLOP-8/)
 
-![An MMT-8 running SLOP-8, here version 2.09](slop8_display.jpg)
+![An MMT-8 running SLOP-8, here version 3.12](slop8_display.jpg)
 
 **Current version: 3.12** (1 January 2027). Fixes only: a steadier MIDI clock, a quicker start, and far fewer damaged MIDI messages than 3.07. **If you use 3.07 or 2.21, please update.** [Release notes](https://github.com/ewanuno/SLOP-8/releases)
 
