@@ -39,10 +39,12 @@ a{color:#7c3205}
 <p class="sub">Makes the SLOP-8 3.12 firmware for the Alesis MMT-8 from your own copy of the original ROM. <a href="https://github.com/ewanuno/SLOP-8">About SLOP-8, manual and downloads on GitHub</a></p>
 <div class="bezel"><div class="lcd" id="lcd" aria-hidden="true">* ALESIS MMT-8 *
 *  LOAD ROM    *</div></div>
-<div class="msg warn"><p><b>Warning:</b> this is fresh slop. Initial automated tests indicate that timing and stability are as good as, if not better than, the original. Almost all the known bugs in the original firmware have been fixed, and so have some we discovered ourselves with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs.</p></div>
+<div class="msg warn"><p><b>Warning:</b> this is fresh slop. Initial automated tests indicate that timing and stability are as good as, if not better than, the original. Almost all the known bugs in the original firmware have been fixed, and so have some Claude found with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs.</p></div>
 <label class="drop" id="drop"><b>Choose your 1.11 ROM file</b>or drop it here<input type="file" id="file"></label>
 <div class="msg" id="msg" role="status" hidden></div>
 <noscript><div class="msg bad">This page needs JavaScript. You can use <code>apply_patch.py</code> instead.</div></noscript>
+<section><h2>Who made this</h2>
+<p><b>The name is meant literally: this firmware is AI-made.</b> Claude, an AI made by Anthropic, wrote all the new code, the tests, the manual and this page. Ewan had the idea, decides what gets built and released, and tries it on a real MMT-8, but did not write the code. Nobody has checked the code line by line. The original firmware is Alesis's work. <a href="https://github.com/ewanuno/SLOP-8#who-made-this">More about who did what</a></p></section>
 <section><h2>Your ROM stays on your computer</h2>
 <p>The patch is applied inside your browser. Nothing is uploaded, and the page also works offline once it is open. Your original file is not changed.</p></section>
 <section><h2>What you need</h2>

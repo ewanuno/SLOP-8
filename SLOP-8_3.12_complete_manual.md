@@ -13,7 +13,16 @@ This manual covers the whole MMT-8. It replaces the Alesis manual: it describes 
 
 The startup screen shows which firmware you have: `VERSION 1.11` is the original, `SLOP-8 3.12` is the one described here. [Other SLOP-8 versions](#which-version-has-what) lack some functions.
 
-**Warning:** this is fresh slop. Initial automated tests indicate that timing and stability are as good as, if not better than, the original. Almost all the known bugs in the original firmware have been fixed, and so have some we discovered ourselves with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs. See [What has been tested](#what-has-been-tested).
+**Warning:** this is fresh slop. Initial automated tests indicate that timing and stability are as good as, if not better than, the original. Almost all the known bugs in the original firmware have been fixed, and so have some Claude found with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs. See [What has been tested](#what-has-been-tested).
+
+**Who made this**
+
+**The name is meant literally: this firmware is AI-made.**
+
+- **Claude** (an AI made by Anthropic) analysed the original firmware and wrote all the new code, the tests, the patcher page, the manual, the lid card and these texts. Claude also made many of the detailed design choices.
+- **Ewan** had the idea, decided what to build and what to leave out, suggested many of the features, supplied and set up the MMT-8 and test gear, tried versions by hand and decides what gets released. Ewan did not write the code.
+- **Nobody has checked the code line by line.** It has been tested automatically in an emulator, and partly on one real MMT-8.
+- **The original firmware** is Alesis's work.
 
 **Contents**
 

@@ -11,7 +11,16 @@
 **Songs on tape are gone** to make room. If you need them, [2.21](https://github.com/ewanuno/SLOP-8/releases/tag/v2.21) still has them.
 
 > [!WARNING]
-> This is fresh slop. Initial automated tests indicate that timing and stability are as good as, if not better than, the original. Almost all the known bugs in the original firmware have been fixed, and so have some we discovered ourselves with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs.
+> This is fresh slop. Initial automated tests indicate that timing and stability are as good as, if not better than, the original. Almost all the known bugs in the original firmware have been fixed, and so have some Claude found with fuzzing. But still make sure you make backups of anything important before a show and have a way of loading backups onstage, just like you would with the standard firmware. Only real use will discover all the bugs.
+
+## Who made this
+
+**The name is meant literally: this firmware is AI-made.**
+
+- **Claude** (an AI made by Anthropic) analysed the original firmware and wrote all the new code, the tests, the patcher page, the manual, the lid card and these texts. Claude also made many of the detailed design choices.
+- **Ewan** had the idea, decided what to build and what to leave out, suggested many of the features, supplied and set up the MMT-8 and test gear, tried versions by hand and decides what gets released. Ewan did not write the code.
+- **Nobody has checked the code line by line.** It has been tested automatically in an emulator, and partly on one real MMT-8.
+- **The original firmware** is Alesis's work.
 
 ## What it adds
 
@@ -113,10 +122,10 @@ The [manual](SLOP-8_3.12_complete_manual.md#installing-slop-8) has the full step
 
 ## Before you try it
 
-**Save your songs first and keep the original chip.** This was developed with an AI (Claude) and tested on one real MMT-8 and in an emulator. The manual lists what was tested where, and the known limits. Use it at your own risk.
+**Save your songs first and keep the original chip.** The code was written by an AI, see [Who made this](#who-made-this), and tested on one real MMT-8 and in an emulator. The manual lists what was tested where, and the known limits. Use it at your own risk.
 
 Not made, supported or approved by Alesis. Alesis and MMT-8 are names of their owner.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). It covers the manual, the script and the changes made for SLOP-8, not the original Alesis firmware.
+MIT, see [LICENSE](LICENSE). It covers the manual, the script and the changes made for SLOP-8, not the original Alesis firmware. The code, the script and the manual were written by an AI (Claude).
